@@ -1,0 +1,24 @@
+{
+  "name": "Lyrics",
+  "manufacturer": "GeorgeRain",
+  "version": "1.1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Gf3L",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Lyrics View",
+  "knobs": [
+    { "parameter": 2, "label": "Scroll" },
+    { "parameter": 1, "label": "File" },
+    { "parameter": 0, "label": "Font" }
+  ],
+  "shiftKnobs": [],
+  "file32": "VST/lyrics-viewer-arm32.so",
+  "file64": "VST/lyrics-viewer-arm64.so",
+  "description": "Lyrics: shows .txt files (lyrics, chords, notes) on the MPC touch screen in two columns. Audio passes through unchanged. Scroll with the data wheel, pick files from a list, three font sizes; the open file is remembered in the project.",
+  "author": "GeorgeRain",
+  "url": "",
+  "license": "MIT"
+}

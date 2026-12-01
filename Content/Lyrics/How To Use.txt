@@ -1,0 +1,21 @@
+LYRICS VIEWER
+
+Put your lyrics in plain .txt files.
+
+Where to put them:
+- a folder called Lyrics at the top of your drive, next to the VST2 Plugins folder
+- or Content/Lyrics inside this plugin's folder
+
+New files appear by themselves within a few seconds.
+
+On the MPC:
+- FILES page: tap a file to open it.
+- LYRICS page: turn the data wheel to scroll.
+- Q-Link 13 scrolls, Q-Link 14 picks the file, Q-Link 15 sets the font size.
+- Every font size shows two columns.
+
+The open file is saved with your project.
+
+Text is shown as plain ASCII. Long lines are wrapped at 31 characters, so short lines read best. Accents are removed and other special characters become a question mark.
+
+Audio passes through unchanged.
