@@ -4,7 +4,7 @@ Shows your lyrics, chord charts and notes on the MPC touch screen while you play
 Put plain `.txt` files on your drive, pick one, and scroll through it with the data wheel.
 It is an effect: audio passes through unchanged, so you can put it on any track.
 
-Free, MIT licence. Version 1.1.2.
+Free, MIT licence. Version 1.2.0.
 
 ## Requirements
 - An MPC with MPC OS 3.10.1 or later (tested on an MPC Key 37).
@@ -15,7 +15,7 @@ Free, MIT licence. Version 1.1.2.
 - A folder called `Lyrics` at the top of your drive, next to the `VST2 Plugins` folder, or
 - `Content/Lyrics` inside the plugin folder.
 
-New files show up by themselves within a few seconds. Up to 128 files are listed.
+New files show up by themselves within a few seconds. Up to 1000 files are listed.
 
 ## Using it
 **LYRICS page**
@@ -48,6 +48,7 @@ Copy the `GeorgeRain - VST - Lyrics` folder into the `VST2 Plugins` folder on yo
 restart the MPC. It appears as **Lyrics** under External Plugins. See INSTALL.txt for details.
 
 ## Changes
+- 1.2.0: up to 1000 files in the list (was 128); the File knob and the FILES page reach every file.
 - 1.1.2: renamed to "Lyrics" so the full name shows in the effects rack.
 - 1.1.0: Medium and Large fonts now also show two columns.
 - 1.0.0: first release.

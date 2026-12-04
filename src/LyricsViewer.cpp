@@ -14,7 +14,7 @@
 //
 // Parameters (order and ids are permanent, projects depend on them):
 //   0 font    Font    Small / Medium / Large
-//   1 file    File    which file (1..128) in the file list
+//   1 file    File    which file (1..1000) in the file list
 //   2 scroll  Scroll  first line shown (1..500)
 //   3 title   Title   name of the open file (shown on the FILE tile)
 //   4 status  Status  "first-last of total" (shown on the SCROLL tile)
@@ -43,7 +43,7 @@ namespace {
 constexpr int kLineWidth   = 31;
 constexpr int kNumLines    = 32;
 constexpr int kNumRows     = 24;
-constexpr int kMaxFiles    = 128;
+constexpr int kMaxFiles    = 1000;               // skins/TUI.json has one FILES button per file: tools/file_pages.py
 constexpr int kScrollSteps = 500;
 constexpr int kVisible[3]  = { 32, 24, 18 };     // lines on screen per font size (two columns each)
 constexpr int kMinVisible  = 18;
@@ -444,7 +444,7 @@ private:
             while (dirent* de = readdir(dir))
             {
                 std::string nm = de->d_name;
-                if (nm.empty() || nm[0] == '.' || !endsWithTxt(nm) || list.size() >= 512) continue;
+                if (nm.empty() || nm[0] == '.' || !endsWithTxt(nm) || list.size() >= 2 * (size_t)kMaxFiles) continue;
                 bool dup = false;
                 for (const FileEntry& f : list) if (f.name == nm) { dup = true; break; }
                 if (dup) continue;

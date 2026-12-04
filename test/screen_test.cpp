@@ -67,8 +67,8 @@ int main(int argc, char** argv)
     CHECK(text(39) == "Test Song");
     CHECK(text(5) == "Pick a file on the FILES page.");
 
-    // Pick file 3 (Test Song): File value (3-1)/127
-    fx->setParameter(fx, 1, 2.0f / 127.0f);
+    // Pick file 3 (Test Song): File value (3-1)/999
+    fx->setParameter(fx, 1, 2.0f / 999.0f);
     wait();
     CHECK(text(3) == "Test Song");
     CHECK(updates > 0);
@@ -113,6 +113,27 @@ int main(int argc, char** argv)
     fx->setParameter(fx, 0, 0.0f);
     wait();
     CHECK(text(5) == "Arvizturo tukorfurogep");
+
+    // More than 128 files: 199 extra files sort after the 3 others, so "Zz File 199" is file 202
+    char nm[64];
+    for (int i = 1; i <= 199; ++i)
+    {
+        std::snprintf(nm, sizeof nm, "Zz File %03d.txt", i);
+        f = std::fopen((dir + nm).c_str(), "wb");
+        std::fwrite("x\n", 1, 2, f);
+        std::fclose(f);
+    }
+    Sleep(2600);                                   // the plugin re-reads the folder every 2 s
+    fx->setParameter(fx, 1, 201.0f / 999.0f);
+    wait();
+    std::printf("\nFile 202: [%s]  FILES row: [%s]\n", text(3).c_str(), text(37 + 201 % 24).c_str());
+    CHECK(text(3) == "Zz File 199");
+    CHECK(text(37 + 201 % 24) == "Zz File 199");
+    for (int i = 1; i <= 199; ++i)
+    {
+        std::snprintf(nm, sizeof nm, "Zz File %03d.txt", i);
+        std::remove((dir + nm).c_str());
+    }
 
     fx->dispatcher(fx, effClose, 0, 0, nullptr, 0);
     std::remove((dir + "Test Song.txt").c_str());
